@@ -1,12 +1,17 @@
-# Karpathy-Inspired Claude Code Guidelines
+<p align="right">
+  English | <a href="./README.zh.md">简体中文</a>
+</p>
 
-> Check out my new project [Multica](https://github.com/multica-ai/multica) — an open-source platform for running and managing coding agents with reusable skills.
->
-> Follow me on X: [https://x.com/jiayuan_jy](https://x.com/jiayuan_jy)
+<h1 align="center">Andrej Karpathy Skills</h1>
 
-A single `CLAUDE.md` file to improve Claude Code behavior, derived from [Andrej Karpathy's observations](https://x.com/karpathy/status/2015883857489522876) on LLM coding pitfalls.
+<p align="center">
+  A unified set of guidelines to improve the behavior of AI coding assistants, derived from Andrej Karpathy's observations.
+</p>
 
-English | [简体中文](./README.zh.md)
+<p align="center">
+  <img alt="License" src="https://img.shields.io/badge/License-MIT-blue.svg">
+  <img alt="Support" src="https://img.shields.io/badge/Agents-Claude_|_Cursor_|_Copilot_|_Hermes-7A3FFF.svg">
+</p>
 
 ## The Problems
 
@@ -20,7 +25,7 @@ From Andrej's post:
 
 ## The Solution
 
-Four principles in one file that directly address these issues:
+Four principles that directly address these issues:
 
 | Principle | Addresses |
 |-----------|-----------|
@@ -32,123 +37,127 @@ Four principles in one file that directly address these issues:
 ## The Four Principles in Detail
 
 ### 1. Think Before Coding
+**Don't assume. Don't hide confusion. Present tradeoffs.**
 
-**Don't assume. Don't hide confusion. Surface tradeoffs.**
-
-LLMs often pick an interpretation silently and run with it. This principle forces explicit reasoning:
-
-- **State assumptions explicitly** — If uncertain, ask rather than guess
-- **Present multiple interpretations** — Don't pick silently when ambiguity exists
-- **Push back when warranted** — If a simpler approach exists, say so
-- **Stop when confused** — Name what's unclear and ask for clarification
+LLMs often silently choose an interpretation and run with it. This principle forces explicit reasoning:
+- **State assumptions explicitly** - If unsure, ask instead of guessing
+- **Present interpretations** - When ambiguous, don't silently pick one
+- **Push back** - If there's a simpler way, say so
+- **Stop on confusion** - Point out what's unclear and demand clarification
 
 ### 2. Simplicity First
+**Solve the problem with the least code. Don't over-speculate.**
 
-**Minimum code that solves the problem. Nothing speculative.**
+Combats the tendency to over-engineer:
+- Do not add unrequested features
+- Do not create abstractions for one-off code
+- Do not add unasked "flexibility" or "configurability"
+- Do not add error handling for impossible scenarios
+- If 200 lines can be written in 50, rewrite it
 
-Combat the tendency toward overengineering:
-
-- No features beyond what was asked
-- No abstractions for single-use code
-- No "flexibility" or "configurability" that wasn't requested
-- No error handling for impossible scenarios
-- If 200 lines could be 50, rewrite it
-
-**The test:** Would a senior engineer say this is overcomplicated? If yes, simplify.
+**Test:** Would a senior engineer roll their eyes at the complexity? If yes, simplify.
 
 ### 3. Surgical Changes
-
-**Touch only what you must. Clean up only your own mess.**
+**Touch only what must be touched. Clean up only your own messes.**
 
 When editing existing code:
-
-- Don't "improve" adjacent code, comments, or formatting
-- Don't refactor things that aren't broken
-- Match existing style, even if you'd do it differently
-- If you notice unrelated dead code, mention it — don't delete it
+- Do not "improve" adjacent code, comments, or formatting
+- Do not refactor what isn't broken
+- Match existing style even if you prefer differently
+- If you notice unrelated dead code, mention it — do not delete it
 
 When your changes create orphans:
+- DO delete imports/variables/functions made useless by your change
+- DO NOT delete pre-existing dead code unless asked
 
-- Remove imports/variables/functions that YOUR changes made unused
-- Don't remove pre-existing dead code unless asked
-
-**The test:** Every changed line should trace directly to the user's request.
+**Test:** Every changed line should directly trace back to the user's request.
 
 ### 4. Goal-Driven Execution
+**Define success criteria. Loop to verify until met.**
 
-**Define success criteria. Loop until verified.**
+Turn imperative tasks into verifiable goals:
 
-Transform imperative tasks into verifiable goals:
-
-| Instead of... | Transform to... |
-|--------------|-----------------|
+| Don't do this... | Turn it into... |
+|------------------|-----------------|
 | "Add validation" | "Write tests for invalid inputs, then make them pass" |
-| "Fix the bug" | "Write a test that reproduces it, then make it pass" |
-| "Refactor X" | "Ensure tests pass before and after" |
+| "Fix the bug" | "Write a test that reproduces the bug, then make it pass" |
+| "Refactor X" | "Ensure tests pass before and after refactoring" |
 
-For multi-step tasks, state a brief plan:
-
+For multi-step tasks, state a short plan:
 ```
-1. [Step] → verify: [check]
-2. [Step] → verify: [check]
-3. [Step] → verify: [check]
-```
-
-Strong success criteria let the LLM loop independently. Weak criteria ("make it work") require constant clarification.
-
-## Install
-
-**Option A: Claude Code Plugin (recommended)**
-
-From within Claude Code, first add the marketplace:
-```
-/plugin marketplace add forrestchang/andrej-karpathy-skills
+1. [Step] -> Verify: [Check]
+2. [Step] -> Verify: [Check]
+3. [Step] -> Verify: [Check]
 ```
 
-Then install the plugin:
-```
+Strong success criteria let the LLM run autonomous loops. Weak criteria ("make it work") require constant clarification.
+
+## Installation and Usage by Agent
+
+Choose the integration method that matches your AI coding assistant:
+
+### Claude Code
+**Option A: Plugin (recommended)**
+```bash
+/plugin marketplace add tamochii/andrej-karpathy-skills
 /plugin install andrej-karpathy-skills@karpathy-skills
 ```
-
-This installs the guidelines as a Claude Code plugin, making the skill available across all your projects.
-
-**Option B: CLAUDE.md (per-project)**
-
-New project:
+**Option B: Project File**
 ```bash
-curl -o CLAUDE.md https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/CLAUDE.md
+curl -o CLAUDE.md https://raw.githubusercontent.com/tamochii/andrej-karpathy-skills/main/CLAUDE.md
 ```
 
-Existing project (append):
+### Cursor
+This repository includes a committed Cursor project rule so the guidelines apply when you open the project in Cursor. 
+See **[CURSOR.md](CURSOR.md)** for setup details.
+
+### OpenCode
+Download the SKILL.md into your project's `.opencode/skills` directory:
 ```bash
-echo "" >> CLAUDE.md
-curl https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/CLAUDE.md >> CLAUDE.md
+mkdir -p .opencode/skills/karpathy-guidelines
+curl -o .opencode/skills/karpathy-guidelines/SKILL.md https://raw.githubusercontent.com/tamochii/andrej-karpathy-skills/main/.opencode/skills/karpathy-guidelines/SKILL.md
 ```
 
-## Using with Cursor
+### Hermes Agent (and general autonomous agents)
+Hermes Agent natively looks for `AGENTS.md` to define operational constraints. 
+```bash
+curl -o AGENTS.md https://raw.githubusercontent.com/tamochii/andrej-karpathy-skills/main/AGENTS.md
+```
 
-This repository includes a committed Cursor project rule ([`.cursor/rules/karpathy-guidelines.mdc`](.cursor/rules/karpathy-guidelines.mdc)) so the same guidelines apply when you open the project in Cursor. See **[CURSOR.md](CURSOR.md)** for setup, using the rule in other projects, and how this relates to Claude Code.
+### VS Code Copilot (GitHub Copilot)
+You can provide guidelines to Copilot via a `.github/copilot-instructions.md` file (or appending to it):
+```bash
+mkdir -p .github
+curl -o .github/copilot-instructions.md https://raw.githubusercontent.com/tamochii/andrej-karpathy-skills/main/agents/vscode-copilot/COPILOT.md
+```
 
-## Key Insight
+### Codex, OpenClaw, Gemini CLI
+For CLI-based agents, you can append the rules to your project's primary context file or drop them into their respective `.md` config files:
+```bash
+# Codex
+curl -o CODEX.md https://raw.githubusercontent.com/tamochii/andrej-karpathy-skills/main/agents/codex/CODEX.md
 
-From Andrej:
+# OpenClaw
+curl -o OPENCLAW.md https://raw.githubusercontent.com/tamochii/andrej-karpathy-skills/main/agents/openclaw/OPENCLAW.md
 
-> "LLMs are exceptionally good at looping until they meet specific goals... Don't tell it what to do, give it success criteria and watch it go."
+# Gemini CLI
+curl -o GEMINI.md https://raw.githubusercontent.com/tamochii/andrej-karpathy-skills/main/agents/gemini-cli/GEMINI.md
+```
 
-The "Goal-Driven Execution" principle captures this: transform imperative instructions into declarative goals with verification loops.
+---
 
 ## How to Know It's Working
 
 These guidelines are working if you see:
 
-- **Fewer unnecessary changes in diffs** — Only requested changes appear
-- **Fewer rewrites due to overcomplication** — Code is simple the first time
-- **Clarifying questions come before implementation** — Not after mistakes
-- **Clean, minimal PRs** — No drive-by refactoring or "improvements"
+- **Fewer unnecessary changes in diffs** - Only requested changes appear
+- **Fewer rewrites due to overcomplication** - Code is simple the first time
+- **Clarifying questions come before implementation** - Not after mistakes
+- **Clean, minimal PRs** - No drive-by refactoring or "improvements"
 
 ## Customization
 
-These guidelines are designed to be merged with project-specific instructions. Add them to your existing `CLAUDE.md` or create a new one.
+These guidelines are designed to be merged with project-specific instructions. Add them to your existing configuration files.
 
 For project-specific rules, add sections like:
 
@@ -162,10 +171,6 @@ For project-specific rules, add sections like:
 
 ## Tradeoff Note
 
-These guidelines bias toward **caution over speed**. For trivial tasks (simple typo fixes, obvious one-liners), use judgment — not every change needs the full rigor.
+These guidelines bias toward **caution over speed**. For trivial tasks (simple typo fixes, obvious one-liners), use judgment - not every change needs the full rigor.
 
 The goal is reducing costly mistakes on non-trivial work, not slowing down simple tasks.
-
-## License
-
-MIT

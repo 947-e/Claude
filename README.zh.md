@@ -1,12 +1,17 @@
-# 受 Karpathy 启发的 Claude Code 指南
+<p align="right">
+  <a href="./README.md">English</a> | 简体中文
+</p>
 
-> 查看我的新项目 [Multica](https://github.com/multica-ai/multica) —— 一个用于运行和管理编码智能体的开源平台，支持可复用的技能。
->
-> 在 X 上关注我：[https://x.com/jiayuan_jy](https://x.com/jiayuan_jy)
+<h1 align="center">Andrej Karpathy Skills</h1>
 
-一个单一的 `CLAUDE.md` 文件，用于改善 Claude Code 的行为，源自 [Andrej Karpathy 的观察](https://x.com/karpathy/status/2015883857489522876) 关于 LLM 编码陷阱的总结。
+<p align="center">
+  一份受 Andrej Karpathy 启发编写的 AI 编程助手行为规范，让各种 Agent 变得更聪明、更克制。
+</p>
 
-[English](./README.md) | 简体中文
+<p align="center">
+  <img alt="License" src="https://img.shields.io/badge/License-MIT-blue.svg">
+  <img alt="Support" src="https://img.shields.io/badge/Agents-Claude_|_Cursor_|_Copilot_|_Hermes-7A3FFF.svg">
+</p>
 
 ## 问题所在
 
@@ -96,47 +101,59 @@ LLM 经常默默选择一种解释然后执行。这个原则强制明确推理�
 
 强有力的成功标准让 LLM 能够独立循环执行。弱标准（"让它工作"）需要不断澄清。
 
-## 安装
+## 各 Agent 的安装与使用
 
-**选项 A：Claude Code 插件（推荐）**
+选择与你正在使用的 AI 编程助手相匹配的接入方式：
 
-在 Claude Code 中，首先添加插件市场：
-```
-/plugin marketplace add forrestchang/andrej-karpathy-skills
-```
-
-然后安装插件：
-```
+### Claude Code
+**选项 A：插件形式（推荐）**
+```bash
+/plugin marketplace add tamochii/andrej-karpathy-skills
 /plugin install andrej-karpathy-skills@karpathy-skills
 ```
-
-这会将指南安装为 Claude Code 插件，使其在你所有项目中可用。
-
-**选项 B：CLAUDE.md（按项目）**
-
-新项目：
+**选项 B：项目文件形式**
 ```bash
-curl -o CLAUDE.md https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/CLAUDE.md
+curl -o CLAUDE.md https://raw.githubusercontent.com/tamochii/andrej-karpathy-skills/main/CLAUDE.md
 ```
 
-已有项目（追加）：
+### Cursor
+本仓库包含一个已提交的 Cursor 项目规则，因此在 Cursor 中打开项目时指南会自动生效。
+详细设置请参见 **[CURSOR.md](CURSOR.md)**。
+
+### OpenCode
+将 SKILL.md 下载到你项目的 `.opencode/skills` 目录中：
 ```bash
-echo "" >> CLAUDE.md
-curl https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/CLAUDE.md >> CLAUDE.md
+mkdir -p .opencode/skills/karpathy-guidelines
+curl -o .opencode/skills/karpathy-guidelines/SKILL.md https://raw.githubusercontent.com/tamochii/andrej-karpathy-skills/main/.opencode/skills/karpathy-guidelines/SKILL.md
 ```
 
-## 在 Cursor 中使用
+### Hermes Agent (及通用自治 Agent)
+Hermes Agent 原生支持读取 `AGENTS.md` 来定义运行约束。
+```bash
+curl -o AGENTS.md https://raw.githubusercontent.com/tamochii/andrej-karpathy-skills/main/AGENTS.md
+```
 
-本仓库包含一个已提交的 Cursor 项目规则 ([`.cursor/rules/karpathy-guidelines.mdc`](.cursor/rules/karpathy-guidelines.mdc))，因此在 Cursor 中打开项目时同样适用这些指南。详情请参见 **[CURSOR.md](CURSOR.md)**，包括如何在其他项目中使用该规则，以及它与 Claude Code 的关系。
+### VS Code Copilot (GitHub Copilot)
+你可以通过 `.github/copilot-instructions.md` 文件（或追加到该文件中）为 Copilot 提供指南：
+```bash
+mkdir -p .github
+curl -o .github/copilot-instructions.md https://raw.githubusercontent.com/tamochii/andrej-karpathy-skills/main/agents/vscode-copilot/COPILOT.md
+```
 
-## 核心洞察
+### Codex, OpenClaw, Gemini CLI
+对于基于命令行的 Agent，你可以将规则追加到项目的主上下文文件中，或者放入它们各自的 `.md` 配置文件中：
+```bash
+# Codex
+curl -o CODEX.md https://raw.githubusercontent.com/tamochii/andrej-karpathy-skills/main/agents/codex/CODEX.md
 
-来自 Andrej：
+# OpenClaw
+curl -o OPENCLAW.md https://raw.githubusercontent.com/tamochii/andrej-karpathy-skills/main/agents/openclaw/OPENCLAW.md
 
-> "LLM 非常擅长循环执行直到达成特定目标……不要告诉它该做什么，给它成功标准，然后看着它完成。"
+# Gemini CLI
+curl -o GEMINI.md https://raw.githubusercontent.com/tamochii/andrej-karpathy-skills/main/agents/gemini-cli/GEMINI.md
+```
 
-"目标驱动执行"原则正是捕捉了这一点：将指令式指令转化为带有验证循环的声明式目标。
-
+---
 ## 如何判断它在起作用
 
 如果你看到以下情况，说明这些指南正在发挥作用：
@@ -165,7 +182,3 @@ curl https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/
 这些指南倾向于**谨慎而非速度**。对于琐碎的任务（简单的拼写错误修复、显而易见的一行修改），请自行判断 —— 并非每个改动都需要完整的严谨流程。
 
 目标是减少非琐碎工作中的代价高昂的错误，而不是拖慢简单任务。
-
-## 许可
-
-MIT
